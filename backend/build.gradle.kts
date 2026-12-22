@@ -10,11 +10,11 @@ buildscript {
 plugins {
     java
     jacoco
-    id("org.springframework.boot") version "4.2.0"
-    id("com.gorylenko.gradle-git-properties") version "4.0.1"
+    id("org.springframework.boot") version "4.2.1"
+    id("com.gorylenko.gradle-git-properties") version "4.0.2"
     id("io.spring.dependency-management") version "1.1.7"
     id("org.sonarqube")
-    id("org.owasp.dependencycheck") version "13.0.0"
+    id("org.owasp.dependencycheck") version "13.1.0"
 }
 
 java {
@@ -114,7 +114,7 @@ tasks {
     }
 }
 
-extra["springCloudVersion"] = "2026.0.0"
+extra["springCloudVersion"] = "2026.0.1"
 dependencyManagement {
     imports {
         mavenBom("org.springframework.cloud:spring-cloud-dependencies:${property("springCloudVersion")}")
@@ -137,13 +137,13 @@ dependencies {
     // Elasticsearch
     implementation("org.springframework.boot:spring-boot-starter-data-elasticsearch")
 
-    implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.1")
+    implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.3.0")
 
     implementation("org.apache.httpcomponents.client5:httpclient5")
 
     // Excel POI
-    implementation("org.apache.poi:poi:6.0.0")
-    implementation("org.apache.poi:poi-ooxml:6.0.0")
+    implementation("org.apache.poi:poi:6.0.1")
+    implementation("org.apache.poi:poi-ooxml:6.0.1")
 
     // Others
     implementation("com.google.guava:guava:33.7.2-jre")
@@ -156,5 +156,5 @@ dependencies {
     testImplementation("org.springframework.boot:spring-boot-starter-data-elasticsearch-test")
     testImplementation("org.springframework.boot:spring-boot-starter-security-test")
     testImplementation("org.jsoup:jsoup:1.24.1")
-    testImplementation("org.awaitility:awaitility:4.4.0")
+    testImplementation("org.awaitility:awaitility:4.4.1")
 }
