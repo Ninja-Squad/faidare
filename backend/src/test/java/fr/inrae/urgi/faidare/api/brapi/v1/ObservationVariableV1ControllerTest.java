@@ -9,6 +9,7 @@ package fr.inrae.urgi.faidare.api.brapi.v1;
 import com.jayway.jsonpath.JsonPath;
 import fr.inrae.urgi.faidare.Application;
 import fr.inrae.urgi.faidare.domain.variable.ObservationVariableV1VO;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Value;
@@ -23,6 +24,9 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.assertThat;
 
 
+// Re-enable when the live ontology endpoint is back. URGI expects services to reopen on January 4, 2027.
+// https://urgi.versailles.inrae.fr/news/2026-12-11-urgi-platform-holiday-shutdown#english-version
+@Disabled("URGI's live ontology service is temporarily unavailable")
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(classes = Application.class,
         webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
