@@ -7,7 +7,9 @@ const basemap = readFileSync(join(__dirname, '../fixtures/natural-earth.svg'), '
 test.describe('Trial', () => {
   test.use({ viewport: { width: 1280, height: 1200 } });
 
-  test('should display the trial page and export', async ({ page, context }) => {
+  // Re-enable when the live ontology endpoint is back. URGI expects services to reopen on January 4, 2027.
+  // https://urgi.versailles.inrae.fr/news/2026-12-11-urgi-platform-holiday-shutdown#english-version
+  test.skip('should display the trial page and export', async ({ page, context }) => {
     test.setTimeout(45_000);
     // Crop each requested tile from the same offline Web Mercator basemap.
     await page.route('https://server.arcgisonline.com/**/tile/**', route => {
